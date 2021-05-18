@@ -2,7 +2,7 @@
 
 Name:           chrome-gnome-shell
 Version:        10.1
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Support for managing GNOME Shell Extensions through web browsers
 
 License:        GPLv3+
@@ -11,9 +11,11 @@ Source0:        https://download.gnome.org/sources/%{name}/%{version}/%{name}-%{
 Source1:        https://github.com/stedolan/jq/releases/download/jq-1.6/jq-1.6.tar.gz
 
 Patch1: 0001-build-Install-icons-in-hicolor-theme.patch
+Patch2: 0001-connector-drop-updates-support-in-favour-of-Shell-3..patch
 
 BuildRequires:  cmake
 BuildRequires:  desktop-file-utils
+BuildRequires:  git
 BuildRequires:  python3-devel
 BuildRequires:  /usr/bin/base64
 BuildRequires:  /usr/bin/head
@@ -35,7 +37,7 @@ and the corresponding extensions repository https://extensions.gnome.org.
 
 %prep
 %setup -q -n jq-1.6 -b1 -T
-%autosetup
+%autosetup -S git
 
 %build
 (cd ../jq-1.6
@@ -73,6 +75,10 @@ desktop-file-validate $RPM_BUILD_ROOT%{_datadir}/applications/org.gnome.ChromeGn
 %{_datadir}/icons/hicolor/*/apps/org.gnome.ChromeGnomeShell.png
 
 %changelog
+* Mon Jan 25 2021 Florian Müllner <fmuellner@redhat.com> - 10.1-7
+- Disable updates support
+  Resolves: #1802105
+
 * Fri Jul 12 2019 Florian Müllner <fmuellner@redhat.com> - 10.1-6
 - Install icons in 'hicolor' instead of 'gnome'
   Related: #1694203
